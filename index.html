@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alternate Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&family=Yellowtail&display=swap" rel="stylesheet" crossorigin="anonymous">
+<link rel="stylesheet" href="style.css?v=24">
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+</head>
+<body data-tab="write">
+
+<!-- ============ Lista de AUs ============ -->
+<div id="home" class="view">
+  <div class="announce">
+    <a href="#tutorial" data-t="tutLink"></a>
+    <select class="langSel" data-ttitle="language" aria-label="Idioma"><option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option></select>
+  </div>
+  <header class="hero grain">
+    <h1 class="wordmark">Alternate Studio</h1>
+    <p class="tagline"><span data-t="tag1"></span><span data-t="tag2"></span><span data-t="tag3"></span></p>
+    <div class="hero-actions">
+      <button id="newAU" class="primary big" data-t="newAU"></button>
+      <label class="ghost onDark btn"><span data-t="openBackup"></span><input type="file" class="importAU" accept=".json,application/json" hidden></label>
+    </div>
+  </header>
+  <main class="shelf">
+    <div class="paper scallop">
+      <div class="paper-row"><span data-t="shelfLeft"></span><span data-t="shelfRight"></span></div>
+      <h2 class="paper-title" data-t="yourAUs"></h2>
+      <div id="auList" class="au-grid"></div>
+    </div>
+  </main>
+</div>
+
+<!-- ============ Tutorial ============ -->
+<div id="tutorial" class="view" hidden>
+  <div class="announce">
+    <a href="#" id="tutBack" data-t="backHome"></a>
+    <select class="langSel" data-ttitle="language" aria-label="Idioma"><option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option></select>
+  </div>
+  <header class="hero grain small">
+    <p class="wordmark sm">Alternate Studio</p>
+    <h1 class="tut-h" data-t="tutTitle"></h1>
+  </header>
+  <main class="shelf">
+    <div class="paper scallop narrow">
+      <p class="tut-intro" data-t="tutIntro"></p>
+      <ol id="tutSteps" class="tut-steps"></ol>
+      <div class="tut-end"><button class="primary big" id="tutStart" data-t="startNow"></button></div>
+    </div>
+  </main>
+</div>
+
+<!-- ============ Editor ============ -->
+<div id="studio" class="view" hidden>
+  <header class="top grain">
+    <button id="goHome" class="wordmark xs" title="AUs">Alternate Studio</button>
+    <input id="auTitle" class="au-title" data-ttitle="auName">
+    <span id="saveNote" class="note"></span>
+    <div class="spacer"></div>
+    <a href="#tutorial" class="ghost onDark hide-sm" data-t="tutShort"></a>
+    <select class="langSel hide-sm" data-ttitle="language" aria-label="Idioma"><option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option></select>
+    <button id="btnBackup" class="ghost hide-sm" data-t="backup" data-ttitle="backupTitle"></button>
+    <button id="btnAll" class="ghost"><span class="hide-sm" data-t="dlAll1"></span><span data-t="dlAll2"></span></button>
+    <button id="btnPng" class="primary"><span data-t="dl"></span><span class="hide-sm" data-t="dlPrint"></span></button>
+  </header>
+
+  <nav class="mtabs">
+    <button data-tab="write" class="on" data-t="tabWrite"></button>
+    <button data-tab="view" data-t="tabView"></button>
+  </nav>
+
+  <main class="layout">
+    <section class="editor">
+
+      <div class="block">
+        <h2 data-t="prints"></h2>
+        <div id="prints" class="tabs"></div>
+      </div>
+
+      <div class="block">
+        <h2 data-t="characters"></h2>
+        <div id="chars" class="cast"></div>
+        <p class="hint" data-t="charsHint"></p>
+      </div>
+
+      <div class="block">
+        <h2 data-t="write"></h2>
+        <div class="label-sm" id="whoLabel"></div>
+        <div id="speakers" class="speakers"></div>
+        <form id="composer" class="composer" autocomplete="off">
+          <input id="msgInput">
+          <button class="emoji-btn" type="button" id="emojiBtn" aria-label="Emoji">😊</button>
+          <button class="primary" type="submit" data-t="send"></button>
+        </form>
+        <div class="inserts" id="inserts"></div>
+        <div class="label-sm"><span data-t="script"></span> <small data-t="scriptHint"></small></div>
+        <textarea id="script" spellcheck="false"></textarea>
+        <details class="help">
+          <summary data-t="howTo"></summary>
+          <ul id="helpList"></ul>
+        </details>
+        <p class="hint" data-t="tapHint"></p>
+      </div>
+
+      <div class="block" id="galBlock">
+        <div class="row-head">
+          <h2><span data-t="gallery"></span> <span id="galCount"></span></h2>
+          <label class="add btn"><span data-t="addPhotos"></span><input type="file" id="imgUp" accept="image/*" multiple hidden></label>
+        </div>
+        <div id="gallery" class="gallery"></div>
+        <p class="hint" data-t="galHint"></p>
+      </div>
+
+      <div class="block">
+        <h2 data-t="formatSettings"></h2>
+        <div id="formats" class="tpls"></div>
+        <div id="fields" class="fields"></div>
+      </div>
+
+    </section>
+
+    <section class="stage">
+      <div id="preview"></div>
+    </section>
+  </main>
+</div>
+
+<div id="modal" class="sheet" hidden></div>
+<div id="picker" class="sheet" hidden></div>
+<div id="offscreen"></div>
+<div id="toast"></div>
+<script src="i18n.js?v=24"></script>
+<script src="app.js?v=24"></script>
+</body>
+</html>
